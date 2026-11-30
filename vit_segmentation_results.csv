@@ -1,0 +1,3 @@
+modality,model,val_Dice
+ct,ViT_UNETR_lite,0.1676559368401127
+mri,ViT_UNETR_lite,0.6590432507478874

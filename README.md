@@ -18,10 +18,12 @@ No images or clinical tables are stored here. Download them from their official 
 ## Folders
 
 - `code/` - all scripts (keep them in one folder; they import each other)
-- `features/` - derived imaging features, one row per ISLES'24 subject
+- `features/` - derived imaging features and the EHR risk score, one row per ISLES'24 subject
 - `results/` - the result files behind the tables
 
 `features/ncct_embeddings.csv` is the original 128-value NCCT embedding. Its random projection was not seeded, so it cannot be rebuilt exactly. The paper therefore reports the mean of 10 seeded projections, which `ct_seed_check.py` builds from `ct_features_2048.csv`.
+
+`features/ehr_risk_scores.csv` comes from `ehr_risk_score.py`. The script was rebuilt in December 2026 because the first version was lost. It reproduces the results of the EHR row in Table II.
 
 ## Which script makes which result
 
@@ -30,6 +32,7 @@ No images or clinical tables are stored here. Download them from their official 
 | Table II, all patients | `improve_v2.py <outputs> --nested-only --tune` | `improve_v2_results.csv`, `improve_v2_results_only-1g-4-4b.csv` |
 | Table II, center 1 column | same, with `--centre 1` | `improve_v2_results_centre1.csv`, `improve_v2_results_centre1_only-1g-4-4b.csv` |
 | Table II, NCCT row; center audit of the raw embeddings | `ct_seed_check.py` | `seedcheck_summary.csv` |
+| Table II, EHR risk score row | `ehr_risk_score.py <outputs> <brain_stroke.csv>`, then `improve_v2.py` as above (stages `1h` and `1i`) | `features/ehr_risk_scores.csv` |
 | Table III | `frozen_cross_centre.py`, `seed_crosscentre.py` | `seed_crosscentre_summary.csv` |
 | Confidence intervals and p-values | `nested_predictions.py`, then `stage_statistics.py` | `stage_statistics_all.csv`, `stage_statistics_centre1.csv` |
 | Fig. 4, MRI model | `isles22_to_isles24_nnunet.py`, `train_isles22_all_folds.bat` | `isles24_external_segmentation.csv` |

@@ -1,0 +1,2 @@
+aisd_train_patients,aisd_val_patients,aisd_val_split,aisd_val_slice_auc,isles24_patients,isles24_external_slice_auc
+346,52,official AISD test split,0.789,149,0.753
